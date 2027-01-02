@@ -252,19 +252,17 @@ function drawLib() {
   }
   $('conn').hidden = !!Lib.sync; $('linked').hidden = !Lib.sync;
 }
-$('libgo').onclick = () => { $('lib').hidden = false; $('qrbox').hidden = true; drawLib(); syncNow(); };
+$('libgo').onclick = () => { $('lib').hidden = false; drawLib(); syncNow(); };
 $('libx').onclick = () => $('lib').hidden = true;
 $('new').onclick = () => { cfg.id = ''; cfg.script = $('script').value = ''; save(); stat(); $('lib').hidden = true; $('script').focus(); };
-async function connect(repo, token) {
-  Lib.connect(repo, token); status('正在连接…');
+async function connect(pass) {
+  Lib.connect(pass); status('正在连接…');
   try { await Lib.run(); } catch (e) { Lib.connect(); drawLib(); return status('连不上：' + e.message); }
   const first = Lib.list[0]; if (!Lib.get(cfg.id) && first) use(first);
-  $('token').value = ''; drawLib(); status();
+  $('pass').value = ''; drawLib(); status();
 }
-$('link').onclick = () => { const t = $('token').value.trim(), c = Lib.decode(t), repo = $('repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$|\.git$/, ''); if (c) return connect(c.repo, c.token); if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !t) return status('仓库写成「用户名/仓库名」，令牌也要填'); connect(repo, t); };
+$('conn').onsubmit = e => { e.preventDefault(); const p = $('pass').value.trim(); p ? connect(p) : status('先输入口令'); };
 $('now').onclick = syncNow; $('unlink').onclick = () => { Lib.connect(); drawLib(); status(); };
-$('qrgo').onclick = () => { const q = qrcode(0, 'L'); q.addData(location.href.split('#')[0] + '#sync=' + Lib.code()); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); $('qrbox').hidden = false; };
-$('cp').onclick = () => navigator.clipboard.writeText(Lib.code()).then(() => $('cp').textContent = '已复制', () => $('cp').textContent = '复制失败');
 if (!cfg.id && cfg.script.trim() && cfg.script !== SAMPLE) { cfg.id = Lib.put('', cfg.script); save(); }
-if (location.hash.startsWith('#sync=')) { const c = Lib.decode(location.hash); history.replaceState(null, '', location.pathname); $('lib').hidden = false; drawLib(); c ? connect(c.repo, c.token) : status('这个同步码不对'); } else syncNow();
+syncNow();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('stage').hidden) syncNow(); });

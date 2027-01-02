@@ -38,7 +38,7 @@ h1{font:600 28px/1.1 "Songti SC",serif;margin:0}
 #done video{width:100%;max-height:52dvh;background:#000;border-radius:14px}#done ul{margin:0;padding:0;list-style:none}#done li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line)}#done li b{color:var(--hot);font-variant-numeric:tabular-nums}
 #libgo,.link{color:var(--hot);padding:0}#lib h2{font-size:17px;margin-block:10px 0}#lib p{margin-block:0;color:var(--dim);font-size:15px}
 #list{display:block}.it{display:flex;align-items:center;border-top:1px solid var(--line)}.it button:first-child{flex:1;text-align:left;padding:10px 0;min-width:0}.it b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it small{color:var(--dim)}.it.cur b{color:var(--hot)}.it .x{color:var(--dim);padding:0 0 0 16px;flex:none}
-#lib input{width:100%;background:none;border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;font-size:16px}#qr{background:#fff;padding:12px;border-radius:12px;width:220px}#qr svg{display:block;width:100%;height:auto}#conn,#linked{display:flex;flex-direction:column;gap:12px}
+#lib input{width:100%;background:none;border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;font-size:16px}#conn,#linked{display:flex;flex-direction:column;gap:12px}
 #lib>*{width:100%;max-width:680px;margin-inline:auto!important;flex:none}.ghost{border:1px solid var(--line);border-radius:14px;min-height:50px}
 /* 横屏：稿子靠摄像头那一侧，按钮在另一侧 */
 @media(orientation:landscape) and (max-height:600px){
@@ -74,8 +74,8 @@ h1{font:600 28px/1.1 "Songti SC",serif;margin:0}
 <section id="lib" hidden><div class="row"><h1>稿子库</h1><button class="link" id="libx">关闭</button></div>
 <button class="ghost" id="new">新建一篇</button><div id="list"></div>
 <h2>多设备同步</h2><p id="sy" role="status"></p>
-<div id="conn"><p>稿子存在你自己的 GitHub 私有仓库里。电脑上填一次，手机扫码就能连上；已有同步码就直接粘贴到第二格。</p><input id="repo" placeholder="仓库，例如 用户名/teleprompter-scripts" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="token" type="password" placeholder="GitHub 令牌，或同步码" autocomplete="off"><button class="main" id="link">连接</button></div>
-<div id="linked" hidden><button class="ghost" id="now">立即同步</button><button class="ghost" id="qrgo">连接另一台设备</button><div id="qrbox" hidden><div id="qr"></div><p>用手机相机扫这个码。加到主屏幕的版本要单独连一次：点下面复制同步码，粘贴进去。这个码等于钥匙，别截图外传。</p><button class="ghost" id="cp">复制同步码</button></div><button class="link" id="unlink">断开这台设备</button></div></section>
+<form id="conn"><p>输入同步口令，电脑和手机就能看到同一份稿子。每台设备输一次就行。</p><input id="pass" type="password" aria-label="同步口令" placeholder="同步口令" autocomplete="current-password"><button class="main">连接</button></form>
+<div id="linked" hidden><button class="ghost" id="now">立即同步</button><button class="link" id="unlink">断开这台设备</button></div></section>
 <section id="done" hidden><h1 id="dh">录好了</h1><p id="dm"></p><video id="play" playsinline controls></video><button class="main" id="save">存到相册</button>
 <div id="retakes"></div><button class="ghost" id="again">再录一条</button></section>
-<script src="engine/pinyin-pro.js"></script><script src="align.js"></script><script src="engine/qrcode.js"></script><script src="mp4fix.js"></script><script src="store.js"></script><script src="app.js"></script></body></html>
+<script src="engine/pinyin-pro.js"></script><script src="align.js"></script><script src="mp4fix.js"></script><script src="store.js"></script><script src="app.js"></script></body></html>
