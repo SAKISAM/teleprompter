@@ -9,7 +9,7 @@ if (!existsSync(c + '.crt')) {
   await Bun.write(c + '.cnf', `[req]\ndistinguished_name=d\nx509_extensions=v\nprompt=no\n[d]\nCN=teleprompter\n[v]\nsubjectAltName=IP:${ip},IP:127.0.0.1,DNS:localhost\nextendedKeyUsage=serverAuth\n`);
   Bun.spawnSync(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '365', '-keyout', c + '.key', '-out', c + '.crt', '-config', c + '.cnf']);
 }
-const ok = /^\/(index\.html|app\.js|align\.js|asr-worker\.js|mic-worklet\.js|sw\.js|engine\/[\w.-]+)$/;
+const ok = /^\/(index\.html|app\.js|align\.js|store\.js|mp4fix\.js|asr-worker\.js|mic-worklet\.js|sw\.js|engine\/[\w.-]+)$/;
 Bun.serve({ port, hostname: '0.0.0.0', tls: { key: Bun.file(c + '.key'), cert: Bun.file(c + '.crt') },
   fetch(q) {
     let p = new URL(q.url).pathname; if (p === '/') p = '/index.html';
